@@ -1,0 +1,83 @@
+{
+    "current": {
+        "job": "1842",
+        "part": "IM-042",
+        "revision": "C",
+        "lot": 36,
+        "evidence": "original",
+        "role": "quality",
+        "inspection": {
+            "state": "held",
+            "title": "Photo required",
+            "text": "Release is on hold. Machining and deburring are signed off. The operation 30 blade-edge close-up is missing. Attach the photo and obtain sign-off from the quality desk.",
+            "citations": [
+                {
+                    "id": "inspection-1842",
+                    "locator": "Rows 2–4"
+                },
+                {
+                    "id": "inspection-1842",
+                    "locator": "Row 5"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "task": "Use revision C. The change adds a photo requirement and keeps the same dimensions.",
+                "source": {
+                    "id": "drawing-c",
+                    "locator": "Page 2"
+                }
+            },
+            {
+                "task": "Attach the blade-edge close-up to operation 30 before signing.",
+                "source": {
+                    "id": "inspection-1842",
+                    "locator": "Rows 2–4"
+                }
+            }
+        ],
+        "dispatchAuthorized": false
+    },
+    "alternate": {
+        "job": "1842",
+        "part": "IM-042",
+        "revision": "C",
+        "lot": 36,
+        "evidence": "pending",
+        "role": "quality",
+        "inspection": {
+            "state": "pending",
+            "title": "Review required",
+            "text": "Release is on hold. The photo is attached. The quality desk still needs to complete final inspection sign-off.",
+            "citations": [
+                {
+                    "id": "inspection-1842",
+                    "locator": "Rows 2–4"
+                },
+                {
+                    "id": "inspection-1842",
+                    "locator": "Row 5"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "task": "Use revision C. The change adds a photo requirement and keeps the same dimensions.",
+                "source": {
+                    "id": "drawing-c",
+                    "locator": "Page 2"
+                }
+            },
+            {
+                "task": "Check photo PH-1842-C and record the final decision.",
+                "source": {
+                    "id": "inspection-1842",
+                    "locator": "Row 5"
+                }
+            }
+        ],
+        "dispatchAuthorized": false
+    },
+    "statusChanged": true
+}

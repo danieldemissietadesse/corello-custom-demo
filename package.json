@@ -1,10 +1,11 @@
 {
-  "name": "inspection-desk",
+  "name": "corello-custom-demo",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/release.test.js && node tests/studio-check.mjs && node tests/rank-check.mjs dist",
-    "offline": "python3 scripts/build-offline.py ./node_modules/.bin/esbuild"
+    "test": "node --test tests/*.test.js && node tests/studio-check.mjs && node tests/rank-check.mjs dist",
+    "offline": "python3 scripts/build-offline.py ./node_modules/.bin/esbuild",
+    "start": "node server/http.js"
   },
   "devDependencies": {
     "esbuild": "0.25.12"

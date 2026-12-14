@@ -1,3 +1,4 @@
+import {setupHandoff} from './brief-view.js';
 import {snapshot,filenames} from './release.js';
 const scenario=$$scenario();
 function $$scenario(){const choice=new URLSearchParams(location.search).get('evidence');return ['cleared','unknown','conflict','pending'].includes(choice)?choice:'original'}
@@ -59,7 +60,7 @@ function renderChat(){
   for(let index=0;index<messages.length;index++){
     const m=messages[index], row=el('article',undefined,'message '+m.role);
     if(m.role==='assistant'){
-      const author=el('div',undefined,'author'),mark=new Image();mark.src=asset('assets/mark.svg');mark.alt='';author.append(mark,el('span','Inspection'));row.append(author);
+      const author=el('div',undefined,'author'),mark=new Image();mark.src=asset('assets/mark.svg');mark.alt='';author.append(mark,el('span','Job assistant'));row.append(author);
     }
     row.append(el('p',m.text,m.role==='assistant'?'message-text':''));
     if(m.citations?.length){
@@ -68,6 +69,9 @@ function renderChat(){
       row.append(list);
     }
     if(index===messages.length-1&&m.followUps?.length){const list=el('div',undefined,'followups');for(const q of m.followUps.slice(0,3))list.append(action(q,()=>sendQuestion(q)));row.append(list);}
+    if (index===messages.length-1 && m.role==='assistant') {
+      row.append(action('Prepare a shift handoff →',()=>go('handoff'),'handoff-jump'));
+    }
     log.append(row);
   }
   renderHistory();requestAnimationFrame(()=>{$('conversation-scroll').scrollTop=$('conversation-scroll').scrollHeight;});
@@ -227,11 +231,27 @@ function renderEstimate(){
 }
 $('lot').oninput=updateEstimate;$('estimate-chat').onclick=()=>sendQuestion('What would '+$('lot').value+' units cost at the last quoted rate?');
 
+let renderHandoff;
+const views=['chat','files','graph','estimate','handoff'];
+for(const btn of document.querySelectorAll('.about-demo'))btn.onclick=()=>{
+  closeOverlays();$('about-dialog').showModal();
+};
+$('welcome-handoff').onclick=()=>go('handoff');
+$('about-handoff').onclick=()=>{
+  $('about-dialog').close();
+  go('handoff');
+  $('api-panel').open=true;
+  $('api-panel').scrollIntoView({block:'nearest'});
+};
 function go(name){
-  if(!['chat','files','graph','estimate'].includes(name))name='chat';
+  if(!views.includes(name))name='chat';
   view=name;closeOverlays();
-  for(const key of ['chat','files','graph','estimate'])$(key+'-view').hidden=key!==name;
+  for(const key of views)$(key+'-view').hidden=key!==name;
   for(const b of document.querySelectorAll('[data-route]')){if(b.dataset.route===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
+  if(name==='handoff'){
+    inspect('inspection-1842','',false);
+    renderHandoff?.().then(()=>{if($('api-panel').open)$('api-panel').scrollIntoView({block:'nearest'});});
+  }
   if(name==='files'){refreshDocs();renderFiles();}
   if(name==='graph'){refreshDocs();renderGraph();}
   if(name==='estimate'){renderEstimate();inspect('quote-118','',false);}
@@ -240,17 +260,34 @@ for(const b of document.querySelectorAll('[data-route]'))b.onclick=()=>go(b.data
 async function launch(){
   if(offline)originals=offline.records;
   else {const response=await fetch('./shop-files/records.json');if(!response.ok)throw new Error();originals=await response.json();}
-  const file=filenames[scenario];
-  const csv=offline?offline.checklists[file]:await fetch('./shop-files/'+file).then(r=>r.ok?r.text():'');
-  originals=snapshot(originals,scenario,csv);
-  $('snapshot').value=scenario;
-  $('snapshot').onchange=()=>{
+  const cache=new Map();
+  async function readChecklist(file) {
+    if(!cache.has(file)){
+      const csv=offline?offline.checklists[file]:await fetch('./shop-files/'+file).then(r=>r.ok?r.text():'');
+      cache.set(file,csv);
+    }
+    return cache.get(file);
+  }
+  function changeEvidence(evidence){
     const url=new URL(location.href);
-    url.searchParams.set('evidence',$('snapshot').value);
-    url.searchParams.set('scenario','inspection');
-    url.searchParams.delete('q');url.searchParams.delete('view');url.searchParams.delete('source');
+    url.searchParams.set('evidence',evidence);
+    for(const key of ['q','source','compareTo','role','quantity'])url.searchParams.delete(key);
+    if(view==='handoff'){
+      url.searchParams.delete('scenario');
+      url.searchParams.set('view','handoff');
+      url.searchParams.set('role',$('brief-role').value);
+      if($('brief-role').value==='estimator' && $('brief-qty').validity.valid)url.searchParams.set('quantity',$('brief-qty').value);
+    }else{
+      url.searchParams.set('scenario','inspection');
+      url.searchParams.delete('view');
+    }
     location.assign(url);
-  };
+  }
+  const records=originals;
+  originals=snapshot(records,scenario,await readChecklist(filenames[scenario]));
+  renderHandoff=setupHandoff({records,readChecklist,scenario,inspect,shortName,el,action,money,changeEvidence});
+  $('snapshot').value=scenario;
+  $('snapshot').onchange=()=>changeEvidence($('snapshot').value);
   refreshDocs();restore();renderChat();inspect(selected);resizeInput();
   if(!offline)$('save-offline').addEventListener('click',event=>{event.preventDefault();download('./inspection-offline.zip','Inspection-Job-1842-offline.zip');});
   if(offline){$('save-offline').textContent='Offline copy';$('save-offline').removeAttribute('href');$('save-offline').removeAttribute('download');$('save-offline').prepend(icon('checklist'));}
@@ -258,7 +295,7 @@ async function launch(){
   go(params.get('view')||'chat');
   if(params.get('source')&&fileFor(params.get('source')))inspect(params.get('source'),'',true);
   const seeded={quote:'Can we reuse the previous quote?',revision:'What changed between Rev B and Rev C?',inspection:'Can we release the job?'};
-  const question=params.get('q')||seeded[params.get('scenario')];
+  const question=params.get('q')||(view==='chat' && seeded[params.get('scenario')]);
   if(question && current().messages.at(-2)?.text!==question){
     if(current().messages.length)newThread();
     await sendQuestion(question);
