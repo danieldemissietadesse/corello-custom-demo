@@ -1,0 +1,12 @@
+{
+  "name": "inspection-desk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/release.test.js && node tests/studio-check.mjs && node tests/rank-check.mjs dist",
+    "offline": "python3 scripts/build-offline.py ./node_modules/.bin/esbuild"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

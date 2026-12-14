@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#181b18">
+  <meta name="description" content="Investigate job 1842 in an interactive Inspection demo. Chat with the shop records, inspect cited evidence, and download the original sample files.">
+  <title>Job 1842 · Inspection Desk</title>
+  <link rel="icon" href="./assets/mark.svg"><link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#workspace">Skip to workspace</a>
+<div class="studio">
+  <aside class="rail" id="rail" aria-label="Workspace navigation">
+    <div class="wordmark"><img src="./assets/mark.svg" width="30" height="30" alt="">Inspection<span>Desk</span></div>
+    <div class="project"><div class="part-thumb"><img src="./assets/impeller.webp" alt="" width="60" height="48"></div><div><b>Job 1842</b><small>IM-042 · Open impeller</small></div></div>
+    <div class="rail-label">Workspace</div>
+    <nav class="rail-nav" aria-label="Workspace views">
+      <button data-route="chat" aria-current="page"><i data-icon="chat"></i>Job assistant</button>
+      <button data-route="files"><i data-icon="files"></i>Source files<span class="file-pill" id="file-total">5</span></button>
+      <button data-route="graph"><i data-icon="graph"></i>Knowledge graph</button>
+      <button data-route="estimate"><i data-icon="calc"></i>Quote worksheet</button>
+    </nav>
+    <div class="history-head"><span class="rail-label">Conversations</span><button id="new-thread" type="button" aria-label="New conversation" title="New conversation"><i data-icon="plus"></i></button></div>
+    <div id="thread-list" class="thread-list"></div>
+    <div class="rail-foot"><a id="save-offline" href="./inspection-offline.zip" download="Inspection-Job-1842-offline.zip"><i data-icon="download"></i>Save offline demo</a><a href="https://danieldemissie.com/work/"><i data-icon="home"></i>Selected work</a></div>
+  </aside>
+  <button class="scrim" id="scrim" aria-label="Close navigation" hidden></button>
+  <div class="work">
+    <header class="topbar"><div class="crumb"><button id="open-menu" aria-label="Open workspace navigation" aria-expanded="false" aria-controls="rail"><i data-icon="menu"></i></button><span class="desktop-crumb">Sample job</span><span aria-hidden="true" class="slash">/</span><b>Job 1842</b></div><div class="top-actions"><select aria-label="Inspection evidence" id="snapshot">
+<option value="original">Missing photo</option><option value="pending">Photo attached</option><option value="cleared">Quality signed</option><option value="conflict">Records conflict</option><option value="unknown">Missing record</option></select><span id="index-status" class="linked-count">5 linked files</span><button id="open-inspector" class="minor-button" aria-label="Open source inspector"><i data-icon="panel"></i><span>Sources</span></button></div></header>
+    <main id="workspace" tabindex="-1">
+      <div class="center">
+        <section id="chat-view" class="chat-view">
+          <div id="conversation-scroll" class="conversation-scroll">
+            <div class="welcome" id="welcome">
+              <div class="welcome-rule"><span class="stripes"></span>Job assistant</div>
+              <h1>Ask the <em>shop floor.</em></h1>
+              <p>A repeat order for 36 impellers. Check the source records, then choose a different inspection CSV above and see how the answer changes.</p>
+              <div class="prompt-list">
+                <button data-question="What changed between Rev B and Rev C?"><i data-icon="drawing"></i><span>What changed between revisions?</span></button>
+                <button data-question="What would 36 impellers cost at the last quoted rate?"><i data-icon="calc"></i><span>Price 36 units at the last rate</span></button>
+                <button data-question="Can we ship job 1842 yet?"><i data-icon="checklist"></i><span>Can we ship this job?</span></button>
+              </div>
+            </div>
+            <div id="messages" class="messages" role="log" aria-label="Conversation"></div>
+          </div>
+          <div class="composer-wrap"><form id="chat-form"><label for="chat-input" class="sr-only">Message the job assistant</label><textarea id="chat-input" rows="1" maxlength="1500" placeholder="Ask about this job…" autocomplete="off"></textarea><button type="submit" id="send" aria-label="Send message" title="Send message"><i data-icon="send"></i></button></form><p class="composer-foot">Answers use this workspace’s files. Select a citation to check the source.</p></div>
+        </section>
+        <section class="workspace-view" id="files-view" hidden><div class="view-kicker"><span class="stripes"></span>Source library</div><h1>The job <em>packet.</em></h1><p class="view-dek">Inspect a source, open its original file, or add a plain-text note for the assistant to use.</p><div class="view-actions"><button class="ink-btn" id="download-pack"><i data-icon="download"></i>Download sample pack</button><label class="file-load">Add .txt note<input type="file" id="import-note" accept=".txt,text/plain"></label></div><p role="status" class="file-status" id="file-status"></p><div class="file-list" id="files-list"></div></section>
+        <section class="workspace-view" id="graph-view" hidden><div class="view-kicker"><span class="stripes"></span>Knowledge graph</div><h1>Follow the <em>evidence.</em></h1><p class="view-dek">Select a job record to see the evidence it contributes and the files it connects.</p><div class="graph-board" id="graph-board"></div><div class="graph-info" id="graph-info"></div></section>
+        <section class="workspace-view" id="estimate-view" hidden><div class="view-kicker"><span class="stripes"></span>Quote worksheet</div><h1>Price the <em>repeat run.</em></h1><p class="view-dek">Use the historical rate from Q-118 to explore the requested lot size. Review the Rev C inspection change before issuing a new quote.</p><div class="worksheet"><p class="tiny-cap">Historical basis</p><div id="cost-lines"></div><label for="lot">Quantity to estimate</label><input type="number" id="lot" value="36" min="1" max="100000" step="1"><div class="worksheet-total"><span>Illustrative estimate</span><output id="estimate-total"></output></div><button id="estimate-chat" class="ink-btn">Discuss this estimate</button></div></section>
+      </div>
+      <aside class="inspector" id="inspector" aria-label="Source inspector"><div class="inspector-head"><span><i data-icon="panel"></i>Source inspector</span><button id="close-inspector" aria-label="Close source inspector"><i data-icon="close"></i></button></div><div class="inspector-scroll" id="inspect-content"></div></aside>
+    </main>
+  </div>
+</div>
+<div role="status" aria-live="polite" class="sr-only" id="studio-status">Loading source files.</div>
+<noscript>Enable JavaScript to use the job assistant. <a href="./shop-files/sample-files.zip">Download the five sample files</a>.</noscript>
+</body></html>

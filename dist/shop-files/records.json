@@ -1,0 +1,90 @@
+[
+  {
+    "id": "drawing-c",
+    "title": "IM-042 · Engineering revision packet",
+    "filename": "im-042-revision-c.pdf",
+    "format": "PDF",
+    "pages": [
+      {
+        "locator": "Page 1",
+        "text": "IM-042 is an open impeller in 6061-T6 aluminum. Revision C is the released drawing for job 1842. It supersedes Revision B. The part geometry and nominal dimensions are unchanged. The revision adds a blade-edge photo requirement at final inspection."
+      },
+      {
+        "locator": "Page 2",
+        "text": "Change notice EC-17 took effect 08 Dec 2026. Part geometry and nominal dimensions are unchanged from Revision B to Revision C. The Rev B release did not require a blade-edge photograph. Rev C requires a close-up photograph of the blade edges to be attached to the final inspection record before sign-off. Quote Q-118 was prepared for Revision B. Review inspection effort for the new photo requirement before issuing a repeat quote against Revision C."
+      }
+    ]
+  },
+  {
+    "id": "traveler-1842",
+    "title": "Job 1842 · Production traveler",
+    "filename": "job-1842-traveler.pdf",
+    "format": "PDF",
+    "pages": [
+      {
+        "locator": "Page 1",
+        "text": "Job 1842 calls for 36 IM-042 open impellers in 6061-T6 aluminum to released drawing IM-042 Revision C. Machining ran on Mill 04. Operation 10 machining was signed off by A. Reed and operation 20 deburring was signed off by M. Chen. Operation 30 final inspection is awaiting sign-off by the quality desk. Attach the blade-edge close-up to the inspection record before release."
+      }
+    ],
+    "fields": {
+      "targetQuantity": 36
+    }
+  },
+  {
+    "id": "quote-118",
+    "title": "Q-118 · Historical quotation",
+    "filename": "quote-q118.xlsx",
+    "format": "XLSX",
+    "pages": [
+      {
+        "locator": "Quote!A4:D8",
+        "text": "Quote Q-118 was prepared on 12 May 2026 for 24 open impellers, part IM-042, drawing Rev B, in 6061-T6 aluminum. Currency USD."
+      },
+      {
+        "locator": "Quote!A11:D17",
+        "text": "Machining $92.00, material $38.00 and inspection $18.00 per piece. Their sum is the quoted unit price of $148.00. The quoted lot total for 24 pieces is $3,552.00."
+      }
+    ],
+    "fields": {
+      "quantity": 24,
+      "unitPrice": 148,
+      "machining": 92,
+      "material": 38,
+      "inspection": 18,
+      "currency": "USD",
+      "revision": "B"
+    }
+  },
+  {
+    "id": "inspection-1842",
+    "title": "Job 1842 · Inspection log",
+    "filename": "inspection-1842.csv",
+    "format": "CSV",
+    "pages": [
+      {
+        "locator": "Rows 2–4",
+        "text": "Job 1842, IM-042 Rev C. Machining and deburring sign-offs are recorded. The operation 30 blade-edge close-up is missing. The quality desk owns this evidence check."
+      },
+      {
+        "locator": "Row 5",
+        "text": "Job 1842, IM-042 Rev C. Final inspection release is awaiting sign-off. Attach the blade-edge close-up before release. Owner: Quality desk."
+      }
+    ]
+  },
+  {
+    "id": "note-07",
+    "title": "Shift 07 · Operator handoff",
+    "filename": "shift-07.txt",
+    "format": "TXT",
+    "pages": [
+      {
+        "locator": "Lines 1–5",
+        "text": "NORTHLINE SAMPLE SHOP | SHIFT HANDOFF 07\n09 Dec 2026 | Second shift\nJob 1842 | IM-042 | Open impeller | Revision C\nTarget lot 36 pieces | Machine Mill 04\nMaterial 6061-T6 aluminum"
+      },
+      {
+        "locator": "Lines 7–10",
+        "text": "Machining and deburring are signed off on traveler 1842.\nPlease add a close-up of the blade edges to the inspection photos before this batch moves on.\nThe quality desk is waiting for the image before final inspection sign-off.\nHandoff recorded by M. Chen."
+      }
+    ]
+  }
+]

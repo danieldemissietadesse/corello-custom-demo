@@ -1,0 +1,5 @@
+job,part,revision,operation,check,status,evidence,owner
+1842,IM-042,C,10,Machining sign-off,Signed off,Traveler operation 10,A. Reed
+1842,IM-042,C,20,Deburring sign-off,Signed off,Traveler operation 20,M. Chen
+1842,IM-042,C,30,Blade-edge close-up,Attached,PH-1842-C,Quality desk
+1842,IM-042,C,30,Final inspection release,Signed off,QA-1842-C,Quality desk

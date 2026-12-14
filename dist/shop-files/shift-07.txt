@@ -1,0 +1,12 @@
+NORTHLINE SAMPLE SHOP | SHIFT HANDOFF 07
+09 Dec 2026 | Second shift
+Job 1842 | IM-042 | Open impeller | Revision C
+Target lot 36 pieces | Machine Mill 04
+Material 6061-T6 aluminum
+
+Machining and deburring are signed off on traveler 1842.
+Please add a close-up of the blade edges to the inspection photos before this batch moves on.
+The quality desk is waiting for the image before final inspection sign-off.
+Handoff recorded by M. Chen.
+
+Fictional demo record.
